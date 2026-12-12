@@ -1,0 +1,100 @@
+{
+  "timeout_s": 12.0,
+  "target_rel": [
+    750,
+    250
+  ],
+  "results": [
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "vision": {
+        "seconds": 3.35,
+        "points": 0,
+        "error": "Error code: 503 - content safety screening is temporarily unavailable"
+      },
+      "reasoning": {
+        "seconds": 1.6,
+        "points": 30,
+        "reply": "4 pen = 100 rupaye, 200 - 100 = 100 rupaye wapas milenge."
+      },
+      "tool": {
+        "seconds": 1.96,
+        "points": 20,
+        "call": "open_app({\"app\":\"notepad\"})",
+        "content": ""
+      },
+      "score": 50,
+      "errors": 1,
+      "speed_points": 0,
+      "total_seconds": 6.91
+    },
+    {
+      "model": "qwen/qwen2.5-72b-instruct",
+      "vision": {
+        "seconds": 0.08,
+        "points": 0,
+        "error": "Error code: 404"
+      },
+      "reasoning": {
+        "seconds": 0.05,
+        "points": 0,
+        "error": "Error code: 404"
+      },
+      "tool": {
+        "seconds": 0.04,
+        "points": 0,
+        "error": "Error code: 404"
+      },
+      "score": 0,
+      "errors": 3,
+      "speed_points": 0,
+      "total_seconds": 0.17
+    },
+    {
+      "model": "meta/llama-3.3-70b-instruct",
+      "vision": {
+        "seconds": 0.07,
+        "points": 0,
+        "error": "Error code: 410"
+      },
+      "reasoning": {
+        "seconds": 0.04,
+        "points": 0,
+        "error": "Error code: 410"
+      },
+      "tool": {
+        "seconds": 0.1,
+        "points": 0,
+        "error": "Error code: 410"
+      },
+      "score": 0,
+      "errors": 3,
+      "speed_points": 0,
+      "total_seconds": 0.21
+    },
+    {
+      "model": "meta/llama-3.2-90b-vision-instruct",
+      "vision": {
+        "seconds": 0.08,
+        "points": 0,
+        "error": "Error code: 410"
+      },
+      "reasoning": {
+        "seconds": 0.07,
+        "points": 0,
+        "error": "Error code: 410"
+      },
+      "tool": {
+        "seconds": 0.06,
+        "points": 0,
+        "error": "Error code: 410"
+      },
+      "score": 0,
+      "errors": 3,
+      "speed_points": 0,
+      "total_seconds": 0.22
+    }
+  ],
+  "winner": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "error_free_fallbacks": []
+}

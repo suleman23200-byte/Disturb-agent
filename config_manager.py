@@ -34,6 +34,7 @@ PHASE1_DEFAULTS = {
     "elevenlabs_api_key_dpapi": "",
     # Phase 2 privacy / reliability
     "local_only": False,
+    "dev_mode": False,
     "dry_run": False,
     "cloud_consent_given": False,
     "sensitive_window_keywords": [
@@ -52,9 +53,11 @@ _STR_KEYS = {"nvidia_api_key", "vision_model", "fast_model", "ai_mode",
              "kill_switch_hotkey", "nvidia_api_key_dpapi",
              "elevenlabs_api_key", "elevenlabs_api_key_dpapi",
              "elevenlabs_voice_id", "elevenlabs_model_id", "ptt_hotkey"}
-_BOOL_KEYS = {"safe_mode", "local_only", "dry_run", "cloud_consent_given"}
+_BOOL_KEYS = {"safe_mode", "local_only", "dry_run", "cloud_consent_given",
+              "dev_mode"}
 _INT_KEYS = {"ollama_num_ctx", "ollama_num_threads", "benchmark_score",
-             "autonomous_max_steps"}
+             "autonomous_max_steps", "usage_limit_nvidia_calls",
+             "usage_limit_elevenlabs_calls"}
 _FLOAT_KEYS = {"ollama_timeout"}
 _LIST_KEYS = {"nvidia_fallback_models", "vision_fallback_models",
               "sensitive_window_keywords"}
@@ -145,6 +148,7 @@ def delete_all_agent_data() -> list:
         action_log_path(),
         appdata_dir() / "chat_history.json",
         session_state_path(),
+        appdata_dir() / "memory.json",
         folder("logs") / "app.log",
     ]
     base = appdata_dir().resolve()
@@ -498,4 +502,13 @@ def ensure_started() -> dict:
         install_crash_handlers()
         _started = True
     enable_dpi_awareness()
+    # Phase-9A protected-core manifest: refuse to start on tampering.
+    # Missing manifest (fresh install) is allowed; a present-but-stale
+    # one raises ProtectedCoreTampered for main() to surface loudly.
+    try:
+        import self_builder
+        self_builder.check_protected_core()
+    except Exception as exc:
+        if type(exc).__name__ == "ProtectedCoreTampered":
+            raise
     return cfg

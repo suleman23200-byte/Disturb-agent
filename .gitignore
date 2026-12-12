@@ -1,0 +1,9 @@
+_backup/ 
+__pycache__/ 
+dist/ 
+build/ 
+*.log 
+*.jsonl 
+*.corrupt 
+*.bak* 
+*.spec
